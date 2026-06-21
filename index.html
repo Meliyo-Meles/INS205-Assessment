@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Meles Molla-INS205 Assessment</title>
+    <style>
+h1{
+    text-align:center;
+    color:darkblue;
+    font-size:40px;
+}
+body{
+  background-color:;
+}
+</style>
+</head>
+<body>
+<!-- main page heading -->
+<h1>INS205 Static Web Application</h1>
+<!-- section about me -->
+<section>
+    <h2>About Me</h2>
+    <p>My name is Meles Molla, a 200L Computer Science student. My Matric Number is UJ/2024/NS/0619. When I'm not in school or studying, I like to play football and sometimes basketball. I also learn languages and practice coding.</p>
+</section>
+<!-- section about the page -->
+<section>
+    <h2>About This Page</h2>
+    <p>
+        This webpage was created as part of the INS205 assessment.
+        It demonstrates the use of HTML and CSS in building a static website.
+    </p>
+</section>
+<!-- contact section -->
+<section>
+    <h2>Contact Me</h2>
+
+    <a href="mailto: 2024ns0619@unijos.edu.ng">
+        <button id="send-btn">Send Email</button>
+    </a>
+</section>
+<script>
+        /* -------------------------------------------------------
+           Matric-number → button colour
+           Replace the matric value below with your own number.
+           ------------------------------------------------------- */
+        const matric = "UJ/2024/NS/0619"; // <-- CHANGE THIS TO YOUR MAT. NO.
+
+	/* CHANGE NOTHING BEYOND THIS POINT - CHANGE NOTHING BEYOND THIS POINT */ 
+
+        function hashString(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+            }
+            return hash;
+        }
+
+        // Normalise input
+        const normalised = matric.trim().toUpperCase();
+
+        // Map the hash to a hue value between 0 and 359 degrees
+        const hue = hashString(normalised) % 360;
+
+        // Build an HSL colour: fixed saturation & lightness, varying hue
+        const buttonColour = `hsl(${hue}, 65%, 45%)`;
+
+        // Apply the colour to the Send Email button
+        document.getElementById("send-btn").style.background = buttonColour;
+    </script>
+</body>
+</html>
